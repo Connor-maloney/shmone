@@ -1,0 +1,68 @@
+{
+  "dinner_pour_cheers": {
+    "fw": 329,
+    "fh": 270,
+    "n": 8,
+    "file": "dinner-pour-cheers-sheet.png"
+  },
+  "connor_joint": {
+    "fw": 106,
+    "fh": 232,
+    "n": 6,
+    "file": "connor-joint-wink-sheet.png"
+  },
+  "connor_wine": {
+    "fw": 112,
+    "fh": 226,
+    "n": 6,
+    "file": "connor-wine-toast-sheet.png"
+  },
+  "connor_smirk": {
+    "fw": 95,
+    "fh": 222,
+    "n": 6,
+    "file": "connor-smirk-sheet.png"
+  },
+  "krate_idle": {
+    "fw": 70,
+    "fh": 218,
+    "n": 4,
+    "file": "krate-idle-sheet.png"
+  },
+  "snoopy_waiter": {
+    "fw": 154,
+    "fh": 186,
+    "n": 6,
+    "file": "snoopy-waiter-sheet.png"
+  },
+  "snoopy_sip": {
+    "fw": 154,
+    "fh": 186,
+    "n": 6,
+    "file": "snoopy-sip-sheet.png"
+  },
+  "snoopy_dance": {
+    "fw": 141,
+    "fh": 190,
+    "n": 6,
+    "file": "snoopy-dance-sheet.png"
+  },
+  "woodstock": {
+    "fw": 99,
+    "fh": 106,
+    "n": 6,
+    "file": "woodstock-flutter-sheet.png"
+  },
+  "table_candle": {
+    "fw": 191,
+    "fh": 154,
+    "n": 4,
+    "file": "table-candle-sheet.png"
+  },
+  "joint_smoke": {
+    "fw": 91,
+    "fh": 116,
+    "n": 6,
+    "file": "joint-smoke-sheet.png"
+  }
+}
