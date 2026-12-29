@@ -541,7 +541,7 @@
   .st-woodstock {
     left: 56.2%; top: 30.6%;
     height: 4.6%;
-    aspect-ratio: 99 / 106;
+    aspect-ratio: 220 / 220;
     z-index: 10;
   }
 
@@ -790,6 +790,10 @@
   .page2.gone { display: none; }
 
   .pair-stage {
+    /* One shared pixel scale for Connor and Krate. */
+    overflow: clip;
+    --u: min(2.2px, calc((100vw - 94px) / 158), calc((100dvh - 362px) / 236));
+    --snoopy-h: clamp(80px, calc(var(--u) * 58), 125px);
     position: relative;
     width: min(420px, 100vw);
     flex: 1 1 auto;
@@ -797,41 +801,64 @@
     display: flex;
     align-items: flex-end;
     justify-content: center;
-    gap: 8px;
+    gap: calc(var(--u) * 26);
     margin-top: 6px;
-    padding-bottom: 2px;
+    padding: 0 12px 2px calc(var(--snoopy-h) * 0.76 + 6px);
   }
   .pair-col {
     display: flex;
     flex-direction: column;
     align-items: center;
-    justify-content: flex-end;
     position: relative;
     z-index: 3;
+    flex-shrink: 0;
   }
-  .pair-stage .actor { position: relative; }
-  .pair-connor { --ah: min(42dvh, 340px); }
-  .pair-krate { --ah: min(40dvh, 324px); }
+  .pair-col:first-child {
+    width: calc(var(--u) * 76);
+    height: calc(var(--u) * 236 + 14px);
+  }
+  .pair-col:nth-child(2) {
+    width: calc(var(--u) * 54);
+    height: calc(var(--u) * 218 + 14px);
+  }
+  .pair-stage .actor { position: relative; flex-shrink: 0; }
+  .pair-col > .pair-connor {
+    --ah: calc(var(--u) * 236);
+    position: absolute;
+    left: calc(var(--u) * -5);
+    bottom: calc(14px - var(--u) * 1);
+  }
+  .pair-col > .pair-krate {
+    --ah: calc(var(--u) * 218);
+    position: absolute;
+    left: calc(var(--u) * -8);
+    bottom: 14px;
+  }
   .pair-name {
-    margin-top: 6px;
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
     font-size: 8px;
+    line-height: 8px;
     letter-spacing: 2px;
     color: var(--gold);
     text-shadow: 0 2px 0 #1a0c04, 0 0 8px rgba(255,209,102,0.45);
   }
   .krate-name { color: #f6d7a8; }
-  .pair-snoopy {
-    position: absolute !important;
-    --ah: min(15dvh, 118px);
-    left: 2px;
-    bottom: 22px;
+  .pair-stage .pair-snoopy {
+    position: absolute;
+    --ah: var(--snoopy-h);
+    left: 0;
+    bottom: calc(16px + var(--u) * 3 - var(--snoopy-h) * 3 / 186);
     z-index: 4;
   }
-  .pair-woodstock {
-    position: absolute !important;
+  .pair-stage .pair-woodstock {
+    position: absolute;
     --ah: 52px;
-    right: 8px;
-    top: 8px;
+    left: calc(var(--snoopy-h) * 0.12);
+    top: auto;
+    bottom: calc(28px + var(--snoopy-h));
     z-index: 4;
   }
 
@@ -974,10 +1001,8 @@
   }
 
   @media (max-height: 680px) {
-    .pair-connor { --ah: min(36dvh, 230px); }
-    .pair-krate { --ah: min(34dvh, 220px); }
     .pair-stage { min-height: 190px; }
-    .pair-snoopy { --ah: 78px; }
+    .pair-stage .pair-woodstock { --ah: 44px; }
     .dinner-stage { height: min(40dvh, 250px); }
     .dinner-stage .actor-dinner { --ah: min(38dvh, 240px, calc(96vw * 270 / 329)); }
     .dinner-stage .actor-waiter { --ah: min(20dvh, 124px); }
@@ -985,7 +1010,12 @@
   }
   @media (min-width: 600px) {
     .victory-title { font-size: 32px; }
-    .pair-stage { width: min(640px, 90vw); }
+    .pair-stage {
+      --snoopy-h: 190px;
+      --u: min(2.65px, calc((100dvh - 300px) / 240));
+      width: calc(var(--u) * 192 + var(--snoopy-h) * 0.76);
+      padding-left: calc(var(--snoopy-h) * 0.76);
+    }
     .btn-row { flex-direction: row; }
   }
 
@@ -1010,7 +1040,7 @@
       <!-- Snoopy being mischievous beside the door -->
       <div class="st-actor st-snoopy" aria-hidden="true" style="--n:6;--dur:1.6s"><div class="mover"><span class="sprite"><img src="assets/sprites/snoopy-dance-sheet.png" alt=""></span></div></div>
       <!-- Woodstock perched on the SHMONE awning -->
-      <div class="st-actor st-woodstock" aria-hidden="true" style="--n:6;--dur:1.3s"><div class="mover"><span class="sprite"><img src="assets/sprites/woodstock-flutter-sheet.png" alt=""></span></div></div>
+      <div class="st-actor st-woodstock" aria-hidden="true" style="--n:8;--dur:1.3s"><div class="mover"><span class="sprite"><img src="assets/sprites/woodstock-flutter-sheet.png?v=3" alt=""></span></div></div>
     </div>
   </div>
   <div class="splash-bottom">
@@ -1024,9 +1054,9 @@
 <div class="page2" id="page2">
 <div class="top-bar">⚡ CHOOSE YOUR TIME ⚡</div>
 
-<div class="pair-stage" aria-label="Pixel Connor begging and pixel Krate">
+<div class="pair-stage" aria-label="Pixel Connor pleading and pixel Krate">
   <div class="pair-col">
-    <div class="actor pair-connor" aria-hidden="true" style="--fw:144;--fh:222;--n:6;--dur:1.5s"><div class="mover"><span class="sprite"><img src="assets/sprites/connor-begging-sheet.png" alt=""></span></div></div>
+    <div class="actor pair-connor" aria-hidden="true" style="--fw:138;--fh:236;--n:8;--dur:2.4s"><div class="mover"><span class="sprite"><img src="assets/sprites/connor-standing-plead-sheet.png" alt=""></span></div></div>
     <div class="pair-name">CONNOR</div>
   </div>
   <div class="pair-col">
@@ -1034,7 +1064,7 @@
     <div class="pair-name krate-name">KRATE</div>
   </div>
   <div class="actor pair-snoopy" aria-hidden="true" style="--fw:154;--fh:186;--n:6;--dur:3.2s"><div class="mover"><span class="sprite"><img src="assets/sprites/snoopy-sip-sheet.png" alt=""></span></div></div>
-  <div class="actor pair-woodstock" aria-hidden="true" style="--fw:110;--fh:110;--n:6;--dur:1.3s"><div class="mover flip"><span class="sprite"><img src="assets/sprites/woodstock-flutter-sheet.png" alt=""></span></div></div>
+  <div class="actor pair-woodstock" aria-hidden="true" style="--fw:220;--fh:220;--n:8;--dur:1.3s"><div class="mover flip"><span class="sprite"><img src="assets/sprites/woodstock-flutter-sheet.png?v=3" alt=""></span></div></div>
 </div>
 
 <div class="msg-box">
@@ -1061,7 +1091,7 @@
     <div class="dinner-stage" aria-label="Connor pouring wine for Krate and cheering at a candlelit table while Snoopy serves as waiter">
       <div class="actor actor-dinner" style="--fw:329;--fh:270;--n:8;--dur:4.4s"><div class="mover"><span class="sprite"><img src="assets/sprites/dinner-pour-cheers-sheet.png" alt=""></span></div></div>
       <div class="actor actor-waiter" style="--fw:154;--fh:186;--n:6;--dur:2.2s"><div class="mover flip"><span class="sprite"><img src="assets/sprites/snoopy-waiter-sheet.png" alt=""></span></div></div>
-      <div class="actor actor-victory-woodstock" style="--fw:110;--fh:110;--n:6;--dur:1.2s"><div class="mover flip"><span class="sprite"><img src="assets/sprites/woodstock-flutter-sheet.png" alt=""></span></div></div>
+      <div class="actor actor-victory-woodstock" style="--fw:220;--fh:220;--n:8;--dur:1.2s"><div class="mover flip"><span class="sprite"><img src="assets/sprites/woodstock-flutter-sheet.png?v=3" alt=""></span></div></div>
     </div>
 
     <div class="contact-box">

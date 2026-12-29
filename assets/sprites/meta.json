@@ -48,9 +48,9 @@
     "file": "snoopy-dance-sheet.png"
   },
   "woodstock": {
-    "fw": 99,
-    "fh": 106,
-    "n": 6,
+    "fw": 220,
+    "fh": 220,
+    "n": 8,
     "file": "woodstock-flutter-sheet.png"
   },
   "table_candle": {
@@ -64,5 +64,11 @@
     "fh": 116,
     "n": 6,
     "file": "joint-smoke-sheet.png"
+  },
+  "connor_standing_plead": {
+    "fw": 138,
+    "fh": 236,
+    "n": 8,
+    "file": "connor-standing-plead-sheet.png"
   }
 }
