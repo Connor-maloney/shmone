@@ -1092,8 +1092,7 @@
     </div>
 
     <div class="contact-box">
-      <div class="contact-day" id="chosenTime">5:30 — SHMONE PRE-GAME! 🍷</div>
-      <div class="contact-label">MESSAGE FOR FURTHER DETAILS</div>
+      <div class="contact-day" id="chosenTime">5:30 IT IS.</div>
       <a id="sms-link" class="contact-sub" href="sms:?&amp;body=I%20want%20to%20fucking%20black%20out">▶ TAP TO CONFIRM ◀</a>
     </div>
   </div>
@@ -1141,7 +1140,7 @@
     document.querySelectorAll('.fight-btn').forEach(b => b.disabled = true);
     const body = encodeURIComponent(SMS_MESSAGES[time] || '');
     document.getElementById('sms-link').href = 'sms:?&body=' + body;
-    document.getElementById('chosenTime').textContent = time + ' — SHMONE PRE-GAME! 🍷';
+    document.getElementById('chosenTime').textContent = time + ' IT IS.';
     transitionToFinal();
   }
 
