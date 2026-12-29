@@ -421,70 +421,225 @@
   .pixel { position:absolute; top:-20px; animation:fall linear forwards; }
   @keyframes fall { to { transform:translateY(110vh) rotate(720deg); opacity:0; } }
 
-  /* ── PRESS START SPLASH ── */
+  /* ── PRESS START SPLASH (SHMONE STREET VIEW) ── */
   #splash {
     position: fixed; inset: 0; z-index: 500;
-    display: flex; flex-direction: column;
-    align-items: center; justify-content: center;
-    background: #0b0e1a url('assets/background-nyc-skyline.webp') center center / cover no-repeat;
-    image-rendering: pixelated;
+    background: #080914;
+    overflow: hidden;
     cursor: pointer;
     -webkit-tap-highlight-color: transparent;
-    overflow: hidden;
-  }
-  #splash::before {
-    content: '';
-    position: absolute; inset: 0;
-    background: linear-gradient(180deg, rgba(11, 14, 26, 0.36) 0%, rgba(11, 14, 26, 0.56) 100%);
   }
   #splash::after {
     content: '';
-    position: absolute; inset: 0;
-    background: repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(0,0,0,0.14) 2px, rgba(0,0,0,0.14) 4px);
+    position: absolute; inset: 0; z-index: 30;
+    background: repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(0,0,0,0.12) 2px, rgba(0,0,0,0.12) 4px);
     pointer-events: none;
   }
-  .splash-border {
-    position: absolute; inset: 14px;
-    border: 3px solid rgba(255, 209, 102, 0.35);
-    pointer-events: none; z-index: 2;
-  }
-  .splash-inner {
-    position: relative; z-index: 4;
-    margin-top: -18dvh;
-    display: flex; flex-direction: column;
-    align-items: center; gap: 24px;
-    padding: 20px;
-  }
-  .splash-title {
-    font-size: clamp(20px, 6vw, 36px);
-    color: var(--yellow);
-    text-shadow: 0 0 20px var(--yellow), 3px 3px 0 #7a3e00;
-    text-align: center;
-    line-height: 1.8;
-    letter-spacing: 2px;
-  }
-  .splash-sub {
-    font-size: clamp(8px, 2.5vw, 12px);
-    color: #ddd;
-    text-align: center;
-    line-height: 2;
-    letter-spacing: 1px;
-  }
-  .splash-press {
-    font-size: clamp(11px, 3.5vw, 18px);
-    color: var(--cyan);
-    text-shadow: 0 0 16px var(--cyan);
-    letter-spacing: 2px;
-    display: flex; align-items: center; gap: 10px;
-    animation: blink 1.1s step-end infinite;
-  }
   #splash.hidden {
-    animation: splashOut 0.5s ease forwards;
+    animation: splashOut 0.45s ease forwards;
     pointer-events: none;
   }
   @keyframes splashOut {
     0%   { opacity: 1; }
     100% { opacity: 0; }
+  }
+
+  /* 4:3 street-view stage sized to cover viewport, centered on Shmone's doorway (x=44.65%) */
+  .street-viewport {
+    position: absolute; inset: 0;
+    overflow: hidden;
+  }
+  .street-stage {
+    position: absolute;
+    left: 50%; top: 50%;
+    width: max(100vw, 133.333vh);
+    height: max(100vh, 75vw);
+    transform: translate(-44.65%, -50%);
+    transform-origin: 44.65% 60%;
+    will-change: transform;
+  }
+  @media (min-aspect-ratio: 4/3) {
+    .street-stage {
+      transform: translate(-50%, -50%);
+    }
+  }
+  .street-bg {
+    position: absolute; inset: 0;
+    width: 100%; height: 100%;
+    object-fit: cover;
+    image-rendering: pixelated;
+    user-select: none;
+    pointer-events: none;
+  }
+
+  /* Center doorway interactive overlay (matches exact doorway in 1152x864 street view) */
+  .door-frame {
+    position: absolute;
+    left: 40.9%; top: 48.2%;
+    width: 7.5%; height: 26.1%;
+    perspective: 520px;
+    overflow: visible;
+    pointer-events: none;
+    z-index: 4;
+  }
+  .door-glow {
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse at 50% 44%, #fff7d6 0%, #ffbe55 44%, #b85c18 82%, #3a1908 100%);
+    box-shadow: 0 0 32px rgba(255,190,90,0.9), inset 0 0 18px rgba(255,244,200,0.95);
+    opacity: 0;
+    transition: opacity 0.35s ease;
+  }
+  .door-leaf {
+    position: absolute; inset: 0;
+    background: linear-gradient(180deg, rgba(255,205,120,0.22) 0%, rgba(42,22,12,0.55) 56%, rgba(32,16,8,0.96) 56%, rgba(22,10,5,0.98) 100%);
+    border: 2px solid #2b150a;
+    box-shadow: inset 0 0 0 2px rgba(110,62,28,0.45);
+    transform-origin: right center;
+    transform: rotateY(0deg);
+    opacity: 0;
+    transition: transform 0.45s cubic-bezier(0.25, 0.9, 0.3, 1), opacity 0.12s ease;
+  }
+  .door-leaf::after {
+    content: "";
+    position: absolute;
+    left: 9%; top: 49%;
+    width: 8%; height: 14%;
+    background: #e6b85c;
+    box-shadow: 0 0 4px rgba(255,215,120,0.75);
+  }
+  #splash.door-open .door-glow { opacity: 1; }
+  #splash.door-open .door-leaf { opacity: 1; transform: rotateY(76deg); }
+
+  /* Characters outside Shmone on the sidewalk & awning */
+  .street-stage .st-actor {
+    position: absolute;
+    width: auto;
+    pointer-events: none;
+    filter: drop-shadow(0 4px 6px rgba(0,0,0,0.75));
+  }
+  .st-connor {
+    left: 33.4%; bottom: 19.6%;
+    height: 23.5%;
+    aspect-ratio: 106 / 232;
+    z-index: 9;
+  }
+  .st-snoopy {
+    left: 51.6%; bottom: 19.6%;
+    height: 15.2%;
+    aspect-ratio: 141 / 190;
+    z-index: 9;
+  }
+  .st-woodstock {
+    left: 55.8%; top: 29.8%;
+    height: 6.4%;
+    aspect-ratio: 99 / 106;
+    z-index: 10;
+  }
+
+  /* Walk-in animation when tapped */
+  #splash.walk-in .st-connor {
+    animation: walkInConnor 1.05s ease-in forwards;
+  }
+  #splash.walk-in .st-snoopy {
+    animation: walkInSnoopy 1.05s ease-in 0.12s forwards;
+  }
+  #splash.walk-in .st-woodstock {
+    animation: flyInWoodstock 0.98s ease-in 0.08s forwards;
+  }
+  @keyframes walkInConnor {
+    0%   { transform: translate(0, 0) scale(1); opacity: 1; }
+    25%  { transform: translate(44%, -3%) scale(0.96); opacity: 1; }
+    50%  { transform: translate(88%, 0%) scale(0.90); opacity: 1; }
+    76%  { transform: translate(128%, -4%) scale(0.80); opacity: 1; }
+    90%  { transform: translate(145%, -8%) scale(0.68); opacity: 0.85; }
+    100% { transform: translate(152%, -11%) scale(0.55); opacity: 0; }
+  }
+  @keyframes walkInSnoopy {
+    0%   { transform: translate(0, 0) scale(1) scaleX(-1); opacity: 1; }
+    25%  { transform: translate(-36%, -5%) scale(0.95) scaleX(-1); opacity: 1; }
+    52%  { transform: translate(-74%, 0%) scale(0.88) scaleX(-1); opacity: 1; }
+    80%  { transform: translate(-106%, -6%) scale(0.74) scaleX(-1); opacity: 0.9; }
+    100% { transform: translate(-120%, -11%) scale(0.54) scaleX(-1); opacity: 0; }
+  }
+  @keyframes flyInWoodstock {
+    0%   { transform: translate(0, 0) scale(1); opacity: 1; }
+    35%  { transform: translate(-95%, 160%) scale(0.95) rotate(-10deg); opacity: 1; }
+    76%  { transform: translate(-180%, 375%) scale(0.78) rotate(8deg); opacity: 0.95; }
+    100% { transform: translate(-202%, 435%) scale(0.52); opacity: 0; }
+  }
+
+  /* Camera zoom straight into the glowing open doorway */
+  #splash.zoom-in .street-stage {
+    transition: transform 0.9s cubic-bezier(0.55, 0.04, 0.72, 0.96);
+    transform: translate(-44.65%, -50%) scale(5.4);
+  }
+  @media (min-aspect-ratio: 4/3) {
+    #splash.zoom-in .street-stage {
+      transform: translate(-50%, -50%) scale(5.4);
+    }
+  }
+
+  /* Warm golden interior light veil for smooth handoff to the second screen */
+  .warm-veil {
+    position: fixed; inset: 0; z-index: 40;
+    background: radial-gradient(circle at 50% 50%, #fff7db 0%, #ffbe5c 45%, #2a1206 100%);
+    opacity: 0; pointer-events: none;
+    transition: opacity 0.42s ease;
+  }
+  #splash.veil-on .warm-veil { opacity: 1; }
+
+  /* Readable sky & street prompts — never block Shmone, awning, or characters */
+  .splash-top {
+    position: absolute;
+    top: max(18px, env(safe-area-inset-top, 18px));
+    left: 0; right: 0;
+    z-index: 20;
+    text-align: center;
+    padding: 8px 16px;
+    pointer-events: none;
+    transition: opacity 0.28s ease, transform 0.28s ease;
+  }
+  .splash-title {
+    font-size: clamp(20px, 6vw, 36px);
+    color: var(--yellow);
+    text-shadow: 0 3px 0 #1a0c04, 0 0 20px rgba(255, 209, 102, 0.8), 0 4px 16px rgba(0, 0, 0, 0.95);
+    text-align: center;
+    line-height: 1.5;
+    letter-spacing: 2px;
+  }
+  .splash-bottom {
+    position: absolute;
+    bottom: max(18px, env(safe-area-inset-bottom, 18px));
+    left: 0; right: 0;
+    z-index: 20;
+    display: flex; flex-direction: column; align-items: center; gap: 10px;
+    padding: 0 16px;
+    pointer-events: none;
+    transition: opacity 0.28s ease, transform 0.28s ease;
+  }
+  .splash-press {
+    font-size: clamp(10px, 3.2vw, 15px);
+    color: var(--cyan);
+    background: rgba(8, 10, 22, 0.76);
+    border: 2px solid var(--yellow);
+    padding: 10px 16px;
+    box-shadow: 0 0 18px rgba(255, 209, 102, 0.35), 0 4px 14px rgba(0, 0, 0, 0.85);
+    text-shadow: 0 0 14px var(--cyan);
+    letter-spacing: 2px;
+    display: flex; align-items: center; gap: 10px;
+    animation: confirmPulse 1.1s ease-in-out infinite;
+  }
+  .splash-sub {
+    font-size: clamp(8px, 2.3vw, 11px);
+    color: #f4e2b8;
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.98);
+    text-align: center;
+    letter-spacing: 1px;
+  }
+  #splash.door-open .splash-top,
+  #splash.door-open .splash-bottom {
+    opacity: 0;
+    transform: translateY(-6px);
   }
 
   /* ── PIXEL SPRITE ANIMATION ENGINE ── */
@@ -515,31 +670,6 @@
   .fighter-card, .msg-box, .btn-slot, .contact-box, .start-anchor { position: relative; }
   .fighter-card, .btn-slot, .contact-box, .start-anchor { isolation: isolate; }
   .btn-slot { width: 100%; max-width: 340px; display: flex; }
-
-  /* ── SPLASH CAST PLACEMENT ── */
-  .splash-woodstock {
-    --ah: 42px;
-    right: -46px;
-    top: -22px;
-    z-index: 5;
-  }
-  .splash-floor {
-    position: absolute;
-    left: 0; right: 0;
-    bottom: max(18px, env(safe-area-inset-bottom));
-    height: 170px;
-    z-index: 3;
-    pointer-events: none;
-    display: flex;
-    align-items: flex-end;
-    justify-content: center;
-    gap: 4px;
-  }
-  .splash-floor .actor { position: relative; }
-  .splash-connor { --ah: 148px; z-index: 4; }
-  .splash-table  { --ah: 94px;  z-index: 3; margin: 0 -8px 2px; }
-  .splash-krate  { --ah: 146px; z-index: 4; }
-  .splash-snoopy { --ah: 84px;  z-index: 5; margin-left: -10px; margin-bottom: 2px; }
 
   /* ── MAIN SCREEN CAST PLACEMENT ── */
   .main-woodstock {
@@ -645,23 +775,32 @@
 
 <div id="yt-player" style="position:fixed;top:-9999px;left:-9999px;width:1px;height:1px;pointer-events:none;"></div>
 
-<!-- ══ PRESS START SPLASH ══ -->
+<!-- ══ PRESS START SPLASH (SHMONE STREET VIEW) ══ -->
 <div id="splash" onclick="startGame()">
-  <div class="splash-border"></div>
-  <div class="splash-inner">
-    <div class="splash-title">Hey Krate.</div>
-    <div class="splash-sub">🔊 Turn your sound on</div>
-    <div class="start-anchor">
-      <div class="splash-press"><span>▶</span><span>TAP TO START</span><span>◀</span></div>
-      <div class="actor splash-woodstock" aria-hidden="true" style="--fw:99;--fh:106;--n:6;--dur:1.3s"><div class="mover"><span class="sprite"><img src="assets/sprites/woodstock-flutter-sheet.png" alt=""></span></div></div>
+  <div class="street-viewport">
+    <div class="street-stage">
+      <img class="street-bg" src="assets/background-shmone-street.webp" alt="Shmone NYC storefront at dusk">
+      <!-- Interactive center glass door -->
+      <div class="door-frame" aria-hidden="true">
+        <div class="door-glow"></div>
+        <div class="door-leaf"></div>
+      </div>
+      <!-- Connor outside smoking a joint -->
+      <div class="st-actor st-connor" aria-hidden="true" style="--n:6;--dur:2.2s"><div class="mover"><span class="sprite"><img src="assets/sprites/connor-joint-wink-sheet.png" alt=""></span></div></div>
+      <!-- Snoopy being mischievous beside the door -->
+      <div class="st-actor st-snoopy" aria-hidden="true" style="--n:6;--dur:1.6s"><div class="mover"><span class="sprite"><img src="assets/sprites/snoopy-dance-sheet.png" alt=""></span></div></div>
+      <!-- Woodstock perched on the SHMONE awning -->
+      <div class="st-actor st-woodstock" aria-hidden="true" style="--n:6;--dur:1.3s"><div class="mover"><span class="sprite"><img src="assets/sprites/woodstock-flutter-sheet.png" alt=""></span></div></div>
     </div>
   </div>
-  <div class="splash-floor" aria-hidden="true">
-    <div class="actor splash-connor" style="--fw:106;--fh:232;--n:6;--dur:2.4s"><div class="mover"><span class="sprite"><img src="assets/sprites/connor-joint-wink-sheet.png" alt=""></span></div></div>
-    <div class="actor splash-table" style="--fw:191;--fh:154;--n:4;--dur:1.1s"><div class="mover"><span class="sprite"><img src="assets/sprites/table-candle-sheet.png" alt=""></span></div></div>
-    <div class="actor splash-krate" style="--fw:70;--fh:218;--n:4;--dur:2.2s"><div class="mover"><span class="sprite"><img src="assets/sprites/krate-idle-sheet.png" alt=""></span></div></div>
-    <div class="actor splash-snoopy" style="--fw:141;--fh:190;--n:6;--dur:1.6s"><div class="mover"><span class="sprite"><img src="assets/sprites/snoopy-dance-sheet.png" alt=""></span></div></div>
+  <div class="splash-top">
+    <div class="splash-title">Hey Krate.</div>
   </div>
+  <div class="splash-bottom">
+    <div class="splash-press"><span>▶</span><span>TAP TO WALK IN</span><span>◀</span></div>
+    <div class="splash-sub">🔊 Turn your sound on</div>
+  </div>
+  <div class="warm-veil" aria-hidden="true"></div>
 </div>
 
 <!-- ══ MAIN SELECTION SCREEN ══ -->
@@ -846,7 +985,6 @@
   function startGame() {
     if (songStarted) return;
     songStarted = true;
-    let playingNow = false;
     if (ytPlayer && ytPlayer.playVideo) {
       try {
         ytPlayer.unMute();
@@ -854,16 +992,33 @@
         const cur = ytPlayer.getCurrentTime();
         if (Math.abs(cur - SONG_START) > 0.75) ytPlayer.seekTo(SONG_START, true);
         ytPlayer.playVideo();
-        playingNow = ytPlayer.getPlayerState() === YT.PlayerState.PLAYING;
       } catch (err) {}
     }
-    if (songPrebuffered || playingNow) {
+
+    const splash = document.getElementById('splash');
+    if (!splash) return;
+
+    // 1. Center door swings open revealing warm golden interior light
+    splash.classList.add('door-open');
+
+    // 2. Connor, Snoopy & Woodstock walk/swoop into the open doorway (~1.05s)
+    setTimeout(() => {
+      splash.classList.add('walk-in');
+    }, 260);
+
+    // 3. Camera zooms straight into the glowing doorway (~0.9s)
+    setTimeout(() => {
+      splash.classList.add('zoom-in');
+    }, 1220);
+
+    // 4. Warm interior glow blooms, then reveals the NYC skyline second screen
+    setTimeout(() => {
+      splash.classList.add('veil-on');
+    }, 1780);
+
+    setTimeout(() => {
       revealSplash();
-    } else {
-      let done = false;
-      pendingReveal = () => { if (!done) { done = true; revealSplash(); } };
-      setTimeout(pendingReveal, 900);
-    }
+    }, 2100);
   }
 </script>
 <script src="https://www.youtube.com/iframe_api"></script>
